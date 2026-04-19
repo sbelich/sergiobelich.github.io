@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sergio Belich — AI Researcher & Technology Educator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:      #1F3864;
+    --navy-mid:  #2E74B5;
+    --navy-light:#BDD7EE;
+    --cream:     #F7F5F0;
+    --white:     #FFFFFF;
+    --text:      #1a1a2e;
+    --muted:     #5a6a7a;
+    --rule:      #d0dce8;
+    --accent:    #2E74B5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────────────── */
+  header {
+    background: var(--navy);
+    padding: 64px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(189,215,238,0.12);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 1px solid rgba(189,215,238,0.08);
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--navy-light);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 64px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .tagline {
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--navy-light);
+    max-width: 560px;
+    line-height: 1.65;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.35s;
+  }
+
+  .header-meta {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.5s;
+  }
+
+  .header-meta a {
+    font-size: 13px;
+    color: #D9E1F2;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid rgba(217,225,242,0.3);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .header-meta a:hover { color: var(--white); border-color: var(--white); }
+
+  /* ── NAV STRIP ───────────────────────────────────────────────── */
+  nav {
+    background: var(--navy-mid);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav ul {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px;
+    list-style: none;
+    display: flex;
+    gap: 0;
+  }
+  nav a {
+    display: block;
+    padding: 14px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s;
+  }
+  nav a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+
+  /* ── MAIN CONTENT ────────────────────────────────────────────── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  section { padding-top: 64px; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--navy-mid);
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ── ABOUT ───────────────────────────────────────────────────── */
+  .about-text {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: #2c3e50;
+    max-width: 680px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .stat-card {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 20px 22px;
+    color: var(--white);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--navy-light);
+    margin-top: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── PUBLICATIONS ─────────────────────────────────────────────── */
+  .pub-list { display: flex; flex-direction: column; gap: 0; }
+
+  .pub-item {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    align-items: start;
+    transition: background 0.15s;
+  }
+  .pub-item:first-child { border-top: 1px solid var(--rule); }
+
+  .pub-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--navy-mid);
+    font-weight: 700;
+    padding-top: 2px;
+  }
+
+  .pub-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.45;
+    font-style: italic;
+  }
+
+  .pub-venue {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  .pub-doi {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--navy-mid);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--navy-light);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .pub-doi:hover { color: var(--navy); border-color: var(--navy); }
+
+  .pub-tag {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: #e8f0f8;
+    color: var(--navy-mid);
+    border-radius: 3px;
+    padding: 2px 7px;
+    vertical-align: middle;
+  }
+
+  /* ── EDUCATION ───────────────────────────────────────────────── */
+  .edu-list { display: flex; flex-direction: column; gap: 24px; }
+
+  .edu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 22px 24px;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--navy-mid);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .edu-degree {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .edu-school {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .edu-note {
+    font-size: 12px;
+    color: var(--navy-mid);
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .edu-year {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+    padding-top: 2px;
+  }
+
+  /* ── CONTACT ─────────────────────────────────────────────────── */
+  .contact-block {
+    background: var(--navy);
+    border-radius: 10px;
+    padding: 40px 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .contact-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .contact-block p {
+    font-size: 13px;
+    color: var(--navy-light);
+    margin-top: 6px;
+    max-width: 360px;
+    line-height: 1.6;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 200px;
+  }
+  .contact-link {
+    font-size: 14px;
+    color: #D9E1F2;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--white); }
+  .contact-link span.icon {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────────── */
+  footer {
+    background: #141e30;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    padding: 24px 40px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ──────────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────────── */
+  @media (max-width: 600px) {
+    .header-inner, nav ul, main { padding-left: 20px; padding-right: 20px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .contact-block { padding: 28px 24px; }
+    .edu-item { grid-template-columns: 1fr; }
+    nav ul { gap: 0; overflow-x: auto; }
+    nav a { padding: 14px 12px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────────────────── -->
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">Branford, Connecticut</p>
+    <h1>Sergio Belich</h1>
+    <p class="tagline">MS Candidate in Artificial Intelligence at CCSU &middot; Published AI Researcher &middot; Technology Educator with 30+ years of industry experience</p>
+    <div class="header-meta">
+      <a href="mailto:Serge@Belich.Tech">Serge@Belich.Tech</a>
+      <a href="tel:2122038608">(212) 203-8608</a>
+    </div>
+  </div>
+</header>
+
+<!-- ── NAV ─────────────────────────────────────────────────────────── -->
+<nav>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── MAIN ────────────────────────────────────────────────────────── -->
+<main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">Background</p>
+    <h2>About</h2>
+    <p class="about-text">Experienced technologist, educator, and co-author on 9 peer-reviewed AI publications, currently pursuing an MS in Artificial Intelligence at Central Connecticut State University. I combine over 30 years in enterprise IT, database administration, and academic instruction — having trained 24,000+ professionals and taught at three New York City colleges. With active publications spanning AI, data pipelines, and pedagogy, hands-on classroom experience, and deep technical expertise, I am uniquely positioned to contribute to research and teaching in the field of artificial intelligence.</p>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">9</div>
+        <div class="stat-label">Peer-Reviewed Publications</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">24K+</div>
+        <div class="stat-label">Professionals Trained</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Years in Technology</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <p class="section-label">Research</p>
+    <h2>Publications</h2>
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-num">01</div>
+        <div>
+          <div class="pub-title">"AI Future Envisioning with PLACARD"</div>
+          <div class="pub-venue">Proceedings of the 29th European Conference on Pattern Languages of Programs (EuroPLoP 2024)</div>
+          <a class="pub-doi" href="https://doi.org/10.1145/3698322.3698444" target="_blank">DOI: 10.1145/3698322.3698444</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">02</div>
+        <div>
+          <div class="pub-title">"Peeragogy and Teaching"</div>
+          <div class="pub-venue">ICERI2024 Proceedings, pp. 6079–6089</div>
+          <a class="pub-doi" href="https://doi.org/10.21125/iceri.2024.1475" target="_blank">DOI: 10.21125/iceri.2024.1475</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">03</div>
+        <div>
+          <div class="pub-title">"An Advanced AI-Driven Database System"</div>
+          <div class="pub-venue">EDULEARN25 Proceedings, pp. 5130–5139</div>
+          <a class="pub-doi" href="https://doi.org/10.21125/edulearn.2025.1294" target="_blank">DOI: 10.21125/edulearn.2025.1294</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">04</div>
+        <div>
+          <div class="pub-title">"AI-Powered Customer Support for Academic Counseling and Career Guidance"</div>
+          <div class="pub-venue">INTED2025 Proceedings, pp. 4546–4551</div>
+          <a class="pub-doi" href="https://doi.org/10.21125/inted.2025.1140" target="_blank">DOI: 10.21125/inted.2025.1140</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">05</div>
+        <div>
+          <div class="pub-title">"Building Data Pipelines Using Python: Web Scraping, Analysis &amp; Visualization"</div>
+          <div class="pub-venue">ICERI2025 Proceedings, pp. 5133–5139</div>
+          <a class="pub-doi" href="https://doi.org/10.21125/iceri.2025.1445" target="_blank">DOI: 10.21125/iceri.2025.1445</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">06</div>
+        <div>
+          <div class="pub-title">"Teaching the Iterator Pattern in Introductory Programming Courses"</div>
+          <div class="pub-venue">INTED2025 Proceedings, pp. 2753–2757</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">07</div>
+        <div>
+          <div class="pub-title">"Enhancing Undergraduate Proficiency via the Iterator Pattern"</div>
+          <div class="pub-venue">Proceedings of the 31st Conference on Pattern Languages of Programs (PLoP 2024)</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">08</div>
+        <div>
+          <div class="pub-title">"Teach English with Comics"</div>
+          <div class="pub-venue">Proceedings of the 31st Conference on Pattern Languages of Programs (PLoP 2024)</div>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-num">09</div>
+        <div>
+          <div class="pub-title">"Envision the Future of Collaboration: Imagination Run Wild"</div>
+          <div class="pub-venue">Proceedings of the 31st Conference on Pattern Languages of Programs (PLoP 2024)</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <p class="section-label">Academic Background</p>
+    <h2>Education</h2>
+    <div class="edu-list">
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">Master of Science — Artificial Intelligence</div>
+          <div class="edu-school">Central Connecticut State University (CCSU), New Britain, CT</div>
+          <div class="edu-note">Currently enrolled Summer 2026: CS 501 – Foundations in Computer Science &amp; CS 545 – Machine Learning for Data Mining</div>
+        </div>
+        <div class="edu-year">Fall 2026</div>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">Master of Science — Data Science (transferring credits to CCSU)</div>
+          <div class="edu-school">CUNY School of Professional Studies &middot; Ranked #1 Best Online MS in Data Science (Tech Guide, 2024)</div>
+          <div class="edu-note">A grades in DATA 606 – Statistics &amp; Probability and DATA 607 – Data Acquisition &amp; Management</div>
+        </div>
+        <div class="edu-year">In Progress</div>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">Bachelor of Business Administration — Management Information Systems</div>
+          <div class="edu-school">Pace University, New York, NY</div>
+        </div>
+        <div class="edu-year">1985</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Get in Touch</p>
+    <h2>Contact</h2>
+    <div class="contact-block">
+      <div>
+        <h3>Let's connect</h3>
+        <p>Available for research assistant and teaching assistant opportunities at CCSU, as well as academic collaborations in AI and data science.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:Serge@Belich.Tech">
+          <span class="icon">@</span> Serge@Belich.Tech
+        </a>
+        <a class="contact-link" href="tel:2122038608">
+          <span class="icon">#</span> (212) 203-8608
+        </a>
+        <a class="contact-link" href="#">
+          <span class="icon">in</span> LinkedIn (coming soon)
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ───────────────────────────────────────────────────────── -->
+<footer>
+  &copy; 2026 Sergio Belich &nbsp;&middot;&nbsp; Belich.Tech
+</footer>
+
+</body>
+</html>
